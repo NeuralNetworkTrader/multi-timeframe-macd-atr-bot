@@ -11,11 +11,38 @@ This bot runs a hybrid multi-timeframe approach designed to maximize trends whil
 
 ---
 
-## Setup Instructions
+### Setup Instructions: Installing Antigravity
 
-### 1. Requirements
+**1. Install the Antigravity CLI**
+First, you need to pull down the Antigravity command-line interface onto your Ubuntu server:
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+**2. Launch the Environment**
+Once the installation is complete, simply launch the terminal user interface by typing:
+```bash
+agy
+```
+
+**3. Configure the Guardrails (The Crucial Step!)**
+To ensure safe execution, you must apply system guardrails. Inside the Antigravity TUI, use these slash commands to establish strict boundaries:
+* `/help`: Pulls up the shortcut menu to navigate the interface.
+* `/config`: Adjusts specific model parameters and customizes the UI.
+* `/permissions`: **This is the most important command for trading.** This sets the agentic behaviors, allowing you to define whether the AI requires strict human approval before executing a trade, or if it is granted "always-proceed" clearance.
+
+**4. Establish the Dual-Scope MCP Bridge**
+To connect your local trading logic to the AI agent, ensure your Node-based `mcp-remote` bridges are actively running alongside your Python strategy scripts. You must verify that your scheduled cron jobs and the MCP bridge processes are both alive and communicating via your system logs.
+
+**5. Secure Remote Piloting**
+You will need to configure your firewall rules, secure SSH tunnels, and routing to pilot this system remotely.
+
+---
+
+### 1. Requirements for setting up
 * Python 3.8+
-* A virtual environment is highly recommended.
+* A virtual environment is highly recommended. And SNAPSHOT!
+* Make an image or backup just in case if you do this on your main box.
 
 ### 2. Installation
 Clone the repository and set up a Python virtual environment:
@@ -57,4 +84,4 @@ To run the checks automatically every 5 minutes during trading hours (6:30 AM to
 # Run every 5 minutes during trading hours (Monday-Friday)
 */5 6-13 * * 1-5 /path/to/your/trading_bot_release/run_cycle.sh >> /path/to/your/trading_bot_release/cron.log 2>&1
 ```
-*(Adjust the hour bounds `6-13` if your system is in a different timezone than Pacific/Arizona).*
+*(Adjust the hour bounds `6-13` if your system is in a different timezone than Pacific).*
