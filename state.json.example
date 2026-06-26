@@ -1,0 +1,25 @@
+{
+  "discord_webhook": "YOUR_DISCORD_WEBHOOK_URL_HERE",
+  "portfolio": {
+    "CRDO": {
+      "allocated_cash": 300.0,
+      "shares": 0.0,
+      "highest_price_since_buy": 0.0
+    },
+    "STRL": {
+      "allocated_cash": 200.0,
+      "shares": 0.0,
+      "highest_price_since_buy": 0.0
+    },
+    "MPWR": {
+      "allocated_cash": 250.0,
+      "shares": 0.0,
+      "highest_price_since_buy": 0.0
+    },
+    "VRT": {
+      "allocated_cash": 250.0,
+      "shares": 0.0,
+      "highest_price_since_buy": 0.0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# State and Data Files
+*.json
+!state.json.example
+data/
+*.log
+
+# Python Cache
+__pycache__/
+*.py[cod]
